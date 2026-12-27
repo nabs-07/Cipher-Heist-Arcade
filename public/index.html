@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIPHER HEIST | Detective Arcade</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/title.css">
+    <link rel="stylesheet" href="css/arcade.css">
+</head>
+<body>
+
+    <!-- One music player for the WHOLE game: this page never reloads, so music never restarts. -->
+    <audio id="bgm" src="audio/cipher-theme.mp3" loop preload="auto"></audio>
+
+    <div class="halftone"></div>
+
+    <!-- Title screen scenery -->
+    <div class="speedwrap" aria-hidden="true"><div class="speedlines"></div></div>
+    <div class="sleuth" aria-hidden="true">
+        <div class="beam beam-l"></div>
+        <div class="beam beam-r"></div>
+        <span class="float q1">?</span><span class="float q2">?</span>
+        <span class="float q3">!</span><span class="float q4">?</span>
+        <span class="float q5">!</span>
+        <span class="sfx-word w1">POW!</span><span class="sfx-word w2">ZAP!</span>
+        <span class="sfx-word w3">BAM!</span><span class="sfx-word w4">WHOOSH!</span>
+        <span class="gem">💎</span>
+        <span class="sparkle s1">✨</span><span class="sparkle s2">✨</span><span class="sparkle s3">✨</span>
+        <div class="magnifier">🔍</div>
+        <div class="walker"><span class="walker-body">🕵️</span><span class="prints">👣 👣 👣</span></div>
+    </div>
+
+    <!-- Rush effects: red vignette + flash + drifting case icons -->
+    <div id="rushVignette" class="rush-vignette" aria-hidden="true"></div>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+    <div id="drift" class="drift" aria-hidden="true"></div>
+
+    <!-- Always-visible sound and ranks buttons (hidden on the title screen) -->
+    <div id="chips" class="chips" hidden>
+        <button id="btnBoard" class="chip" type="button">🏆 RANKS</button>
+        <button id="btnMusic" class="chip" type="button" title="Music on/off">🎵</button>
+        <button id="btnVoice" class="chip" type="button" title="Voices on/off">🗣️</button>
+    </div>
+
+    <main>
+
+        <!-- ============ TITLE ============ -->
+        <section id="screenTitle" class="screen active">
+            <div class="cover">
+                <div class="burst burst-new">5 NEW<br>CASES!</div>
+
+                <p class="cover-top">THE ULTIMATE DETECTIVE ARCADE</p>
+                <h1 class="cover-title">CIPHER<br>HEIST</h1>
+                <div class="ribbon">FIVE CASES · ONE DETECTIVE · BEAT THE CLOCK</div>
+
+                <div class="cover-suspects" id="coverSuspects"></div>
+
+                <div class="cover-actions">
+                    <button id="btnStart" class="btn btn-big" type="button">▶ START</button>
+                    <button id="btnContinue" class="btn btn-blue" type="button" hidden>CONTINUE</button>
+                </div>
+
+                <p class="cover-hint">🔊 Turn your sound ON for music, voices and the ticking clock!</p>
+            </div>
+        </section>
+
+        <!-- ============ NAME ============ -->
+        <section id="screenName" class="screen">
+            <div class="panel narrow">
+                <div class="burst burst-small">ID!</div>
+                <h2 class="panel-title">WHO'S THE DETECTIVE?</h2>
+                <p>Enter your name for the case files and the leaderboard.</p>
+
+                <input id="nameInput" class="input" type="text" maxlength="30"
+                       placeholder="Your detective name" autocomplete="off">
+                <p id="nameError" class="error"></p>
+
+                <button id="btnName" class="btn btn-big" type="button">OPEN THE CASE FILES ➜</button>
+            </div>
+        </section>
+
+        <!-- ============ CASE SELECT ============ -->
+        <section id="screenCases" class="screen">
+            <div class="cases-wrap">
+                <div class="cases-head">
+                    <div class="chief-box">
+                        <div class="chief-photo"><img id="chiefImg" src="images/detective.png" alt="Field Commander"></div>
+                        <div class="bubble chief-bubble"><p id="chiefText"></p></div>
+                    </div>
+                    <div class="stat-strip">
+                        <div class="stat-tile"><span>DETECTIVE</span><strong id="csName">-</strong></div>
+                        <div class="stat-tile"><span>TOTAL SCORE</span><strong id="csScore">0</strong></div>
+                        <div class="stat-tile"><span>SOLVED</span><strong id="csSolved">0/5</strong></div>
+                    </div>
+                </div>
+
+                <h2 class="cases-title">CHOOSE YOUR CASE</h2>
+                <div id="caseGrid" class="case-grid"></div>
+            </div>
+        </section>
+
+        <!-- ============ BRIEFING ============ -->
+        <section id="screenBrief" class="screen">
+            <div class="brief">
+                <div class="brief-count" id="briefCount">PANEL 1 / 4</div>
+
+                <div class="brief-stage">
+                    <div class="speaker-frame">
+                        <img id="briefImg" alt="Speaker">
+                        <div class="speaker-tag" id="briefWho">COMMANDER</div>
+                    </div>
+                    <div class="bubble bubble-left">
+                        <p id="briefText"></p>
+                    </div>
+                </div>
+
+                <div id="briefLineup" class="brief-lineup"></div>
+
+                <div class="brief-actions">
+                    <button id="btnBriefBack" class="btn btn-ghost" type="button">⬅ CASES</button>
+                    <button id="btnSkip" class="btn btn-ghost" type="button">SKIP</button>
+                    <button id="btnNext" class="btn btn-big" type="button">NEXT ➜</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PLAY ============ -->
+        <section id="screenPlay" class="screen">
+            <div class="play">
+
+                <div class="ar-hud">
+                    <button id="btnLeave" class="ar-leave" type="button" title="Back to the case files">✕</button>
+
+                    <div class="ar-title">
+                        <span id="arIcon" class="ar-icon">🔍</span>
+                        <div><b id="arTitle">CASE</b><small id="arSub">-</small></div>
+                    </div>
+
+                    <div class="ar-clock" id="arClock">
+                        <span class="ar-clock-label">TIME LEFT</span>
+                        <strong id="arTime">00:00</strong>
+                    </div>
+
+                    <div class="ar-stat"><span>SCORE</span><strong id="arScore">0</strong></div>
+                    <div class="ar-stat"><span>CLUES</span><strong id="arClues">0/0</strong></div>
+                    <div class="ar-stat"><span>CHANCES</span><strong id="arLives">❤️❤️❤️</strong></div>
+
+                    <div class="ar-bar"><i id="arBar"></i></div>
+                </div>
+
+                <div class="play-grid">
+                    <div class="play-main">
+                        <div class="action-bar">
+                            <button id="btnLab" class="btn btn-blue" type="button">🧩 CATCH THE LIE</button>
+                            <button id="btnCalls" class="btn btn-ghost" type="button">📞 PHONE RECORDS</button>
+                            <button id="btnHint" class="btn btn-green" type="button">💡 HINT</button>
+                            <button id="btnAccuse" class="btn" type="button">⚖️ ACCUSE!</button>
+                        </div>
+
+                        <h2 class="section-title">CRIME SCENE <small>Tap a location to search it!</small></h2>
+                        <div id="locationGrid" class="location-grid"></div>
+
+                        <h2 class="section-title">THE SUSPECTS <small>Tap one to read their file and hear their alibi!</small></h2>
+                        <div id="suspectStrip" class="suspect-strip"></div>
+                    </div>
+
+                    <aside class="play-side">
+                        <h2 class="section-title">CASE BOARD</h2>
+                        <div id="caseBoard" class="case-board"></div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ THE END ============ -->
+        <section id="screenEnd" class="screen">
+            <div id="endBody" class="panel end-panel"></div>
+        </section>
+
+    </main>
+
+    <!-- 3-2-1 countdown -->
+    <div id="countdown" class="countdown" hidden><span id="countNum">3</span></div>
+
+    <!-- ============ MODAL ============ -->
+    <div id="modal" class="modal" hidden>
+        <div class="modal-box">
+            <button id="modalClose" class="modal-close" type="button">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Floating "+20" popups appear here -->
+    <div id="popLayer" class="pop-layer"></div>
+
+    <script src="js/avatars.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+/* ==========================================================
+   CIPHER HEIST - animated title screen
+   (self-contained: works even if game.css is older)
+   ========================================================== */
+
+main { position: relative; z-index: 1; }
+
+/* ---------- the animated scene behind and around the title card ---------- */
+.sleuth {
+    position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden;
+    opacity: 0; transition: opacity 0.6s;
+}
+body.on-title .sleuth { opacity: 1; }
+
+/* spinning comic "speed lines" (sits BEHIND the title card) */
+.speedwrap {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    opacity: 0; transition: opacity 0.6s;
+}
+body.on-title .speedwrap { opacity: 1; }
+.speedlines {
+    position: absolute; left: 50%; top: 50%;
+    width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax;
+    background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.28) 0deg 4deg, rgba(255,255,255,0) 4deg 12deg);
+    animation: t-spin 60s linear infinite;
+}
+@keyframes t-spin { to { transform: rotate(360deg); } }
+
+/* searchlights */
+.beam {
+    position: absolute; bottom: -10px; width: 380px; height: 120vh;
+    background: linear-gradient(to top, rgba(255,255,255,0.8), rgba(255,255,255,0) 85%);
+    clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0);
+    transform-origin: 50% 100%;
+    mix-blend-mode: soft-light;
+}
+.beam-l { left: 3%;  animation: t-sweepL 6s ease-in-out infinite; }
+.beam-r { right: 3%; animation: t-sweepR 7s ease-in-out infinite; }
+@keyframes t-sweepL { 0%,100% { transform: rotate(-28deg); } 50% { transform: rotate(22deg); } }
+@keyframes t-sweepR { 0%,100% { transform: rotate(26deg); } 50% { transform: rotate(-24deg); } }
+
+/* floating ? and ! */
+.float {
+    position: absolute; bottom: -80px;
+    font-family: 'Bangers', sans-serif; font-weight: 400;
+    font-size: 80px; color: #ff3b30;
+    -webkit-text-stroke: 3px #121212;
+    text-shadow: 4px 4px 0 #121212;
+    animation: t-rise 9s linear infinite;
+}
+.q1 { left: 4%;  animation-delay: 0s; }
+.q2 { left: 16%; animation-delay: 3s;  font-size: 56px; color: #19c2ff; }
+.q3 { left: 88%; animation-delay: 1.5s; }
+.q4 { left: 76%; animation-delay: 5s;  font-size: 60px; color: #19c2ff; }
+.q5 { left: 10%; animation-delay: 6.5s; font-size: 50px; }
+@keyframes t-rise {
+    0%   { transform: translateY(0) rotate(-12deg); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(14deg); opacity: 0; }
+}
+
+/* comic sound words that POP in and out */
+.sfx-word {
+    position: absolute;
+    font-family: 'Bangers', sans-serif; font-weight: 400;
+    font-size: 70px; letter-spacing: 2px;
+    color: #ffd60a;
+    -webkit-text-stroke: 3px #121212;
+    text-shadow: 5px 5px 0 #ff3b30;
+    opacity: 0;
+    animation: t-pow 7s ease-out infinite;
+}
+.w1 { left: 3%;  top: 14%; animation-delay: 1s; --r: -14deg; }
+.w2 { right: 3%; top: 22%; animation-delay: 3.5s; --r: 12deg; color: #19c2ff; }
+.w3 { left: 5%;  top: 62%; animation-delay: 5.5s; --r: 10deg; color: #fff; }
+.w4 { right: 4%; top: 66%; animation-delay: 2.2s; --r: -9deg; }
+@keyframes t-pow {
+    0%   { opacity: 0; transform: scale(0) rotate(var(--r)); }
+    6%   { opacity: 1; transform: scale(1.35) rotate(var(--r)); }
+    12%  { transform: scale(1) rotate(var(--r)); }
+    28%  { opacity: 1; transform: scale(1.05) rotate(var(--r)); }
+    36%  { opacity: 0; transform: scale(1.6) rotate(var(--r)); }
+    100% { opacity: 0; }
+}
+
+/* the stolen diamond + sparkles */
+.gem {
+    position: absolute; top: 9%; left: 50%; margin-left: 380px;
+    font-size: 72px; filter: drop-shadow(5px 5px 0 #121212);
+    animation: t-gem 3s ease-in-out infinite;
+}
+.sparkle { position: absolute; font-size: 28px; animation: t-twinkle 1.6s ease-in-out infinite; }
+.s1 { top: 8%;  left: calc(50% + 330px); animation-delay: 0s; }
+.s2 { top: 20%; left: calc(50% + 470px); animation-delay: 0.5s; }
+.s3 { top: 5%;  left: calc(50% + 440px); animation-delay: 1s; }
+@keyframes t-gem { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-16px) rotate(8deg); } }
+@keyframes t-twinkle { 0%,100% { opacity: 0; transform: scale(0.3); } 50% { opacity: 1; transform: scale(1.2) rotate(20deg); } }
+
+/* roaming magnifying glass */
+.magnifier {
+    position: absolute; top: 18%; left: 0; font-size: 110px;
+    filter: drop-shadow(5px 5px 0 #121212);
+    animation: t-search 14s ease-in-out infinite;
+}
+@keyframes t-search {
+    0%   { transform: translate(2vw, 0) rotate(-15deg); }
+    25%  { transform: translate(30vw, 40vh) rotate(20deg) scale(1.15); }
+    50%  { transform: translate(85vw, 10vh) rotate(-10deg); }
+    75%  { transform: translate(55vw, 55vh) rotate(25deg) scale(1.2); }
+    100% { transform: translate(2vw, 0) rotate(-15deg); }
+}
+
+/* walking detective with footprints */
+.walker { position: absolute; bottom: 8px; left: 0; white-space: nowrap; animation: t-walk 16s linear infinite; }
+.walker-body { display: inline-block; font-size: 84px; filter: drop-shadow(4px 4px 0 #121212); animation: t-stomp 0.5s ease-in-out infinite alternate; }
+.prints { font-size: 30px; opacity: 0.6; margin-left: 10px; letter-spacing: 8px; }
+@keyframes t-stomp { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-10px) rotate(4deg); } }
+@keyframes t-walk { from { transform: translateX(-250px); } to { transform: translateX(105vw); } }
+
+/* ---------- the title card itself comes alive ---------- */
+
+/* card pops in */
+body.on-title .cover { animation: t-cardIn 0.8s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes t-cardIn { from { opacity: 0; scale: 0.6; translate: 0 80px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+
+/* big title slams down, then glows */
+body.on-title .cover-title {
+    animation: t-slam 0.9s 0.35s cubic-bezier(.2, 1.7, .4, 1) both, t-glow 2.6s 1.4s ease-in-out infinite;
+}
+@keyframes t-slam { from { opacity: 0; scale: 2.6; translate: 0 -120px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+@keyframes t-glow { 0%,100% { filter: drop-shadow(0 0 0 rgba(255,59,48,0)); } 50% { filter: drop-shadow(0 0 16px rgba(255,214,10,0.95)); } }
+
+body.on-title .cover-top { animation: t-fadeDown 0.6s 0.2s both; }
+@keyframes t-fadeDown { from { opacity: 0; translate: 0 -24px; } to { opacity: 1; translate: 0 0; } }
+
+/* ribbon slides in */
+body.on-title .ribbon { animation: t-ribbon 0.7s 1s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes t-ribbon { from { opacity: 0; translate: -140px 0; } to { opacity: 1; translate: 0 0; } }
+
+/* NEW CASE starburst spins in and keeps pulsing */
+body.on-title .burst-new { animation: t-burstIn 0.8s 1.2s cubic-bezier(.2, 1.8, .4, 1) both, t-pulse 1.5s 2.1s ease-in-out infinite; }
+@keyframes t-burstIn { from { opacity: 0; scale: 0; rotate: -200deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes t-pulse { 0%,100% { scale: 1; rotate: 0deg; } 50% { scale: 1.14; rotate: 7deg; } }
+
+/* suspect photos get "dealt" like cards, then bob */
+body.on-title .cover-suspect { animation: t-deal 0.6s both cubic-bezier(.2, 1.5, .4, 1), t-bob 3.2s 2.4s ease-in-out infinite; }
+body.on-title .cover-suspect:nth-child(1) { animation-delay: 1.3s, 2.4s; }
+body.on-title .cover-suspect:nth-child(2) { animation-delay: 1.5s, 2.7s; }
+body.on-title .cover-suspect:nth-child(3) { animation-delay: 1.7s, 3.0s; }
+body.on-title .cover-suspect:nth-child(4) { animation-delay: 1.9s, 3.3s; }
+@keyframes t-deal { from { opacity: 0; translate: 0 -260px; scale: 0.4; rotate: -30deg; } to { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; } }
+@keyframes t-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+
+/* start button throbs with a glowing ring */
+body.on-title .cover-actions { animation: t-fadeUp 0.6s 2.1s both; }
+@keyframes t-fadeUp { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
+body.on-title #btnStart { animation: t-throb 1.4s 2.8s ease-in-out infinite; }
+@keyframes t-throb {
+    0%,100% { scale: 1; box-shadow: 6px 6px 0 #121212, 0 0 0 0 rgba(255,59,48,0.7); }
+    50%     { scale: 1.07; box-shadow: 6px 6px 0 #121212, 0 0 0 22px rgba(255,59,48,0); }
+}
+
+.cover-hint { animation: t-hint 1.4s ease-in-out infinite; }
+@keyframes t-hint { 50% { scale: 1.06; } }
+
+@media (max-width: 900px) {
+    .gem, .sparkle { display: none; }
+    .sfx-word { font-size: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .speedlines, .beam, .float, .sfx-word, .gem, .sparkle, .magnifier, .walker, .walker-body,
+    body.on-title .cover, body.on-title .cover-title, body.on-title .cover-top, body.on-title .ribbon,
+    body.on-title .burst-new, body.on-title .cover-suspect, body.on-title .cover-actions,
+    body.on-title #btnStart, .cover-hint { animation: none !important; }
+    .sfx-word { opacity: 0; }
+}

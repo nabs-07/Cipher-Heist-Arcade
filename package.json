@@ -1,0 +1,15 @@
+{
+  "name": "cipher-heist-arcade",
+  "version": "2.0.0",
+  "description": "Cipher Heist: Detective Arcade - five timed detective cases (Node, Express, PostgreSQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "reset": "node db-setup.js --reset"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}
